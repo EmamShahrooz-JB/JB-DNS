@@ -1,0 +1,12 @@
+[package]
+name = "jb-automation"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "JB-DNS automation engine: scheduled/network-triggered rules with explicit permissions"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true

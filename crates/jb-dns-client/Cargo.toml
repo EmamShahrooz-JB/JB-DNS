@@ -1,0 +1,23 @@
+[package]
+name = "jb-dns-client"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "DNS transports: UDP, TCP, DoT (rustls), DoH (RFC 8484) with timeouts/retries"
+
+[dependencies]
+jb-dns-protocol = { path = "../jb-dns-protocol" }
+tokio.workspace = true
+serde.workspace = true
+rustls.workspace = true
+rustls-native-certs.workspace = true
+tokio-rustls.workspace = true
+reqwest.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+bytes.workspace = true
+url.workspace = true
+futures.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

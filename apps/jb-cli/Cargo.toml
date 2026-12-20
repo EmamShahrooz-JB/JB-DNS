@@ -1,0 +1,17 @@
+[package]
+name = "jb-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "JB-DNS command-line client (headless control of the local API)"
+
+[[bin]]
+name = "jb-cli"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+reqwest = { workspace = true, features = ["json"] }
+serde_json.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }
+dirs.workspace = true

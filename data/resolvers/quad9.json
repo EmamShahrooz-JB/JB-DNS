@@ -1,0 +1,51 @@
+{
+  "id": "quad9",
+  "provider": "Quad9",
+  "name": "Quad9 DNS",
+  "description": "Security-focused DNS with threat blocking and DNSSEC validation by default.",
+  "ipv4": [
+    "9.9.9.9",
+    "149.112.112.112"
+  ],
+  "ipv6": [
+    "2620:fe::fe",
+    "2620:fe::9"
+  ],
+  "doh": [
+    "https://dns.quad9.net/dns-query"
+  ],
+  "dot": [
+    {
+      "address": "9.9.9.9:853",
+      "server_name": "dns.quad9.net"
+    },
+    {
+      "address": "149.112.112.112:853",
+      "server_name": "dns.quad9.net"
+    }
+  ],
+  "doq": null,
+  "protocols": [
+    "udp",
+    "tcp",
+    "doh",
+    "dot"
+  ],
+  "dnssec": true,
+  "filtering": {
+    "malware": true,
+    "phishing": true,
+    "ads": false,
+    "trackers": false,
+    "family": false,
+    "unfiltered": false
+  },
+  "category": "security",
+  "geographic": [
+    "global"
+  ],
+  "privacy_policy": "https://quad9.net/privacy-policy",
+  "documentation": "https://quad9.net/service/secure-dns/",
+  "last_verified": "2026-12-20T17:30:00Z",
+  "validation_status": "verified"
+}

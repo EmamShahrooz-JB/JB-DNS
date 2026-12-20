@@ -1,0 +1,12 @@
+[package]
+name = "jb-dns-cache"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Local DNS cache: TTL clamping, negative caching (RFC 2308), stats, flush, prefetch hints"
+
+[dependencies]
+jb-dns-protocol = { path = "../jb-dns-protocol" }
+serde.workspace = true
+
+[dev-dependencies]

@@ -1,0 +1,22 @@
+[package]
+name = "jb-resolver"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Smart resolver engine: health monitoring, EWMA latency/success, racing, failover, adaptive/manual selection"
+
+[dependencies]
+jb-dns-protocol = { path = "../jb-dns-protocol" }
+jb-dns-client = { path = "../jb-dns-client" }
+jb-config = { path = "../jb-config" }
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+futures.workspace = true
+chrono.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

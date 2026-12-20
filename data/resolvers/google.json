@@ -1,0 +1,51 @@
+{
+  "id": "google",
+  "provider": "Google",
+  "name": "Google Public DNS",
+  "description": "Google Public DNS \u2014 recursive resolver with DNSSEC validation.",
+  "ipv4": [
+    "8.8.8.8",
+    "8.8.4.4"
+  ],
+  "ipv6": [
+    "2001:4860:4860::8888",
+    "2001:4860:4860::8844"
+  ],
+  "doh": [
+    "https://dns.google/dns-query"
+  ],
+  "dot": [
+    {
+      "address": "8.8.8.8:853",
+      "server_name": "dns.google"
+    },
+    {
+      "address": "8.8.4.4:853",
+      "server_name": "dns.google"
+    }
+  ],
+  "doq": null,
+  "protocols": [
+    "udp",
+    "tcp",
+    "doh",
+    "dot"
+  ],
+  "dnssec": true,
+  "filtering": {
+    "malware": false,
+    "phishing": false,
+    "ads": false,
+    "trackers": false,
+    "family": false,
+    "unfiltered": true
+  },
+  "category": "public",
+  "geographic": [
+    "global"
+  ],
+  "privacy_policy": "https://developers.google.com/speed/public-dns/privacy",
+  "documentation": "https://developers.google.com/speed/public-dns",
+  "last_verified": "2026-12-20T17:30:00Z",
+  "validation_status": "verified"
+}

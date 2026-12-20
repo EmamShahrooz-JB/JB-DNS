@@ -1,0 +1,26 @@
+[package]
+name = "jb-licensing"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "JB-DNS licensing: Ed25519-signed licenses (verify in client, signing server-side only)"
+
+[features]
+default = []
+# Signing support — for license SERVERS only. The desktop client builds
+# without this feature so the private-key path is not even compiled in.
+signing = ["dep:getrandom"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+base64.workspace = true
+sha2 = "0.10"
+ed25519-dalek = { version = "2", default-features = false, features = ["std", "fast"] }
+getrandom = { version = "0.2", optional = true }
+
+[dev-dependencies]
+base64.workspace = true
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+rand_core = { version = "0.6", features = ["getrandom"] }

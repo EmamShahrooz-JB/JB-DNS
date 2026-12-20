@@ -1,0 +1,22 @@
+{
+  "id": "mullvad",
+  "provider": "Mullvad",
+  "name": "Mullvad DNS",
+  "description": "Privacy-focused DNS from Mullvad; no-logging resolver.",
+  "ipv4": ["194.242.2.2"],
+  "ipv6": [],
+  "doh": ["https://dns.mullvad.net/dns-query"],
+  "dot": [
+    { "address": "194.242.2.2:853", "server_name": "dns.mullvad.net" }
+  ],
+  "doq": null,
+  "protocols": ["udp", "tcp", "doh", "dot"],
+  "dnssec": true,
+  "filtering": { "malware": false, "phishing": false, "ads": false, "trackers": false, "family": false, "unfiltered": true },
+  "category": "privacy",
+  "geographic": ["global"],
+  "privacy_policy": "https://mullvad.net/help/what-is-dns-over-https",
+  "documentation": "https://mullvad.net/help/dns-over-https-and-dns-over-tls",
+  "last_verified": "2026-12-20T00:00:00Z",
+  "validation_status": "unverified"
+}

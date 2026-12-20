@@ -1,0 +1,51 @@
+{
+  "id": "adguard",
+  "provider": "AdGuard",
+  "name": "AdGuard DNS",
+  "description": "Default (unfiltered) AdGuard DNS endpoints; filtering variants documented separately.",
+  "ipv4": [
+    "94.140.14.14",
+    "94.140.15.15"
+  ],
+  "ipv6": [
+    "2a10:50c0::ad1:ff",
+    "2a10:50c0::ad2:ff"
+  ],
+  "doh": [
+    "https://dns.adguard-dns.com/dns-query"
+  ],
+  "dot": [
+    {
+      "address": "94.140.14.14:853",
+      "server_name": "dns.adguard-dns.com"
+    },
+    {
+      "address": "94.140.15.15:853",
+      "server_name": "dns.adguard-dns.com"
+    }
+  ],
+  "doq": null,
+  "protocols": [
+    "udp",
+    "tcp",
+    "doh",
+    "dot"
+  ],
+  "dnssec": true,
+  "filtering": {
+    "malware": false,
+    "phishing": false,
+    "ads": false,
+    "trackers": false,
+    "family": false,
+    "unfiltered": true
+  },
+  "category": "public",
+  "geographic": [
+    "global"
+  ],
+  "privacy_policy": "https://adguard.com/kb/general/privacy-policy/",
+  "documentation": "https://adguard.com/kb/general/dns-over-https/",
+  "last_verified": "2026-12-20T17:30:00Z",
+  "validation_status": "verified"
+}

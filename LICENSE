@@ -1,0 +1,75 @@
+JB-DNS Proprietary License (Technical Draft)
+
+Copyright (c) 2026 JB-DNS Project. All rights reserved.
+
+IMPORTANT: This is a technical draft prepared for engineering purposes.
+It must be reviewed by qualified legal counsel before any commercial release.
+
+1. COPYRIGHT OWNERSHIP
+   This repository and all binaries derived from it ("the Software") are the
+   exclusive property of the JB-DNS Project copyright holders. Title to the
+   Software, including all intellectual property rights, remains with the
+   copyright holders except for the third-party components listed in
+   THIRD_PARTY_NOTICES.md and DEPENDENCIES_LICENSES.md, which remain governed
+   by their own licenses.
+
+2. RESTRICTIONS ON REDISTRIBUTION
+   You may not distribute, sublicense, rent, lease, or otherwise transfer the
+   Software or any modified version of it to third parties, in source or
+   binary form, without prior written permission from the copyright holders,
+   except as expressly permitted in writing or as required by applicable law.
+
+3. RESTRICTIONS ON MODIFICATION
+   You may not modify, create derivative works of, reverse engineer,
+   decompile, disassemble, or otherwise attempt to derive the source code of
+   the Software, except to the extent such activity is expressly permitted by
+   applicable law notwithstanding this limitation. Patching for internal
+   interoperability does not grant any right to distribute such patches.
+
+4. RESTRICTIONS ON COMMERCIAL RESALE
+   The Software may not be sold, sublicensed for a fee, or bundled with other
+   products for commercial gain without an explicit commercial agreement with
+   the copyright holders.
+
+5. RESTRICTIONS ON REVERSE ENGINEERING
+   Reverse engineering, circumvention of license activation, removal of
+   license enforcement, or generation of unauthorized license credentials is
+   prohibited to the maximum extent permitted by applicable law.
+
+6. LICENSE ACTIVATION CONDITIONS
+   Certain editions of the Software require license activation against a
+   license service operated by the copyright holders. Activation binds a
+   license to a device fingerprint subject to device limits and expiration
+   terms of the purchased plan. The copyright holders may revoke licenses
+   obtained through fraud or abuse. License enforcement shall not disable
+   security-critical operating-system functionality during a defined offline
+   grace period.
+
+7. USER RIGHTS
+   Subject to compliance with this license, the copyright holders grant you
+   a personal, non-exclusive, non-transferable, revocable right to install
+   and use the Software on devices you own or control, in accordance with
+   the edition (Free/Pro/Ultimate/Trial) associated with your activation.
+
+8. DISCLAIMER OF WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+   THE COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+   LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
+
+9. LIMITATION OF LIABILITY
+   TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE
+   COPYRIGHT HOLDERS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL,
+   EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, WITHOUT LIMITATION,
+   PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+   PROFITS; BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+   LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT ARISING OUT OF
+   THE USE OF OR INABILITY TO USE THE SOFTWARE.
+
+10. THIRD-PARTY SOFTWARE EXCEPTIONS
+    The Software incorporates third-party components. Their licenses are
+    listed in THIRD_PARTY_NOTICES.md and DEPENDENCIES_LICENSES.md. Where a
+    third-party license grants rights inconsistent with this license with
+    respect to that component only, that third-party license governs for
+    that component.

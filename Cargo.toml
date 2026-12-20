@@ -1,0 +1,105 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/jb-config",
+    "crates/jb-logging",
+    "crates/jb-dns-protocol",
+    "crates/jb-dns-cache",
+    "crates/jb-dns-client",
+    "crates/jb-resolver",
+    "crates/jb-shield",
+    "crates/jb-toolkit",
+    "crates/jb-network",
+    "crates/jb-licensing",
+    "crates/jb-ai",
+    "crates/jb-automation",
+    "crates/jb-api",
+    "apps/local-api",
+    "apps/jb-cli",
+    "apps/license-server-dev",
+    "apps/jb-cli",
+]
+# NOTE: apps/desktop (Tauri 2 shell) is intentionally a standalone crate.
+# It requires system WebKit2GTK/GTK libraries unavailable in the headless
+# build environment. Build it on a desktop machine / CI runner with deps:
+#   cd apps/desktop && cargo build --release
+default-members = [
+    "crates/jb-config",
+    "crates/jb-logging",
+    "crates/jb-dns-protocol",
+    "crates/jb-dns-cache",
+    "crates/jb-dns-client",
+    "crates/jb-resolver",
+    "crates/jb-shield",
+    "crates/jb-toolkit",
+    "crates/jb-network",
+    "crates/jb-licensing",
+    "crates/jb-ai",
+    "crates/jb-automation",
+    "crates/jb-api",
+    "apps/local-api",
+    "apps/license-server-dev",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "LicenseRef-JB-DNS-Proprietary"
+repository = "https://github.com/jb-dns/jb-dns"
+rust-version = "1.83"
+
+[workspace.dependencies]
+base64 = "0.22"
+# --- async runtime ---
+tokio = { version = "1.40", features = ["full"] }
+# --- serialization ---
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+# --- errors / logging ---
+thiserror = "1.0"
+anyhow = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+# --- DNS wire format & DNSSEC (MIT / Apache-2.0) ---
+hickory-proto = { version = "0.24.4", default-features = false, features = ["dnssec-ring"] }
+hickory-resolver = { version = "0.24.4", default-features = false, features = ["system-config", "tokio-runtime", "dnssec-ring"] }
+# --- TLS (DoT / DoH) ---
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-native-certs = "0.8"
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12", "logging"] }
+# --- HTTP client (DoH, AI providers, license service) ---
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "gzip", "http2"] }
+# --- HTTP server (local REST API) ---
+axum = "0.7"
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors", "trace", "limit"] }
+# --- crypto (license signatures, fingerprints, tokens) ---
+ed25519-dalek = { version = "2.1", features = ["rand_core"] }
+sha2 = "0.10"
+hmac = "0.12"
+rand = "0.8"
+# --- sockets (ping / traceroute / TCP tests) ---
+socket2 = { version = "0.5", features = ["all"] }
+# --- system metrics (Observatory) ---
+sysinfo = "0.32"
+# --- time ---
+chrono = { version = "0.4", features = ["serde"] }
+# --- misc ---
+url = { version = "2.5", features = ["serde"] }
+uuid = { version = "1.10", features = ["v4", "serde"] }
+dirs = "5.0"
+clap = { version = "4.5", features = ["derive"] }
+tempfile = "3.13"
+futures = "0.3"
+bytes = "1.7"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"

@@ -1,0 +1,26 @@
+[package]
+name = "jb-dns-desktop"
+version = "0.1.0"
+description = "JB-DNS desktop shell (Tauri 2)"
+edition = "2021"
+license = "LicenseRef-Proprietary"
+
+# Standalone package: intentionally NOT part of the root cargo workspace
+# (the desktop shell needs system webview libraries the core workspace
+# must not depend on).
+[workspace]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+jb-api = { path = "../crates/jb-api" }
+jb-config = { path = "../crates/jb-config" }
+jb-logging = { path = "../crates/jb-logging" }
+tokio = { version = "1", features = ["full"] }
+axum = "0.7"
+tracing = "0.1"
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]

@@ -1,0 +1,20 @@
+[package]
+name = "jb-local-api"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "JB-DNS local REST API server (loopback only, bearer-tokened)"
+
+[[bin]]
+name = "jb-local-api"
+path = "src/main.rs"
+
+[dependencies]
+jb-api = { path = "../../crates/jb-api" }
+jb-config = { path = "../../crates/jb-config" }
+jb-logging = { path = "../../crates/jb-logging" }
+axum.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+serde_json.workspace = true
+tower-http = { version = "0.5", features = ["fs"] }

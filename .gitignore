@@ -1,0 +1,57 @@
+# Secrets & env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+!assets/keys/*.pub
+
+# Rust
+target/
+**/*.rs.bk
+
+# Node
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Logs & runtime data
+*.log
+logs/
+runtime/
+data/cache/
+data/queries/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Test artifacts
+coverage/
+test-results/
+playwright-report/
+
+# frontend
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+frontend/.e2e-data/
+
+# desktop shell
+src-tauri/target/
+src-tauri/gen/
+
+# runtime data (never commit tokens/keys/logs)
+data/api_token
+data/automation.json
+data/profiles.json
+data/license.token
+data/system_dns_snapshot.json
+data/blocklists/
+data/*.log
+dev_license_key

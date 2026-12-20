@@ -1,0 +1,26 @@
+[package]
+name = "jb-toolkit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "JB-DNS network toolkit: real DNS/network diagnostic tools"
+
+[dependencies]
+jb-dns-protocol = { path = "../jb-dns-protocol" }
+jb-dns-client = { path = "../jb-dns-client" }
+jb-resolver = { path = "../jb-resolver" }
+jb-shield = { path = "../jb-shield" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+reqwest.workspace = true
+futures.workspace = true
+hickory-proto.workspace = true
+rustls.workspace = true
+tokio-rustls.workspace = true
+x509-parser = "0.16"
+
+[dev-dependencies]
+tempfile.workspace = true

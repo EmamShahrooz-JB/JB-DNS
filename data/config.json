@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "cache": {
+    "max_ttl_secs": 3600,
+    "min_ttl_secs": 0,
+    "negative_ttl_secs": 300,
+    "max_entries": 8192,
+    "prefetch": false
+  },
+  "shield": {
+    "enabled": false,
+    "blocklist_urls": [],
+    "block_malware": false,
+    "block_phishing": false,
+    "block_trackers": false,
+    "block_ads": false,
+    "family_profile": "",
+    "rebinding_protection": false,
+    "dnssec_validation": false
+  },
+  "resolver": {
+    "selection": "adaptive",
+    "racing_candidates": 2,
+    "timeout_ms": 3000,
+    "retries": 1,
+    "edns_dnssec_ok": false,
+    "edns_payload_size": 1232,
+    "bootstrap_resolvers": [
+      "1.1.1.1:53",
+      "8.8.8.8:53"
+    ],
+    "custom": {}
+  },
+  "query_log": {
+    "mode": "off",
+    "max_entries": 100000,
+    "record_latency": true
+  },
+  "api": {
+    "host": "127.0.0.1",
+    "port": 17890,
+    "token": "",
+    "rate_limit_per_min": 600
+  },
+  "ai": {
+    "provider": "none",
+    "base_url": "",
+    "model": "",
+    "max_context_chars": 8000,
+    "data_sharing_consent": false
+  },
+  "license": {
+    "mode": "development",
+    "server_url": "http://127.0.0.1:17891",
+    "grace_days": 14
+  },
+  "network": {
+    "restore_on_exit": false,
+    "snapshot_before_apply": true
+  },
+  "language": "en",
+  "theme": "dark"
+}
