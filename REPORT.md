@@ -1,7 +1,9 @@
 # JB-DNS — Mandatory Final Report (16 points)
 
-**Date:** 2026-12-20 · **Environment:** Debian 13 sandbox, rustc/cargo 1.85.1,
-Node 20.20.2, Python 3.13, gcc 14.2.0, 2 vCPU / 1.9 GB, no sudo.
+**Date:** 2026-12-20 (local) · **Environment:** Debian 13 sandbox, rustc/cargo
+1.85.1, Node 20.20.2, Python 3.13, gcc 14.2.0, 2 vCPU / 1.9 GB, no sudo.
+**Public repository:** `github.com/EmamShahrooz-JB/JB-DNS` (main).
+**CI final status:** [run #2 — all 4 jobs green](https://github.com/EmamShahrooz-JB/JB-DNS/actions/runs/50744195350).
 
 **Golden rule applied throughout:** no mock data, no fake features, no
 fabricated test results. Every number below was produced by a command that
@@ -19,8 +21,8 @@ declared explicitly in point 16.
 | Headless CLI | `apps/jb-cli` (`jb-cli`) | Built, smoke-tested live |
 | Dev license server (mock, marked) | `apps/license-server-dev` | Built, E2E-tested |
 | Frontend (Vite + TS) | `frontend/` | Built (tsc 0 errors), E2E-tested |
-| Tauri 2 desktop shell | `src-tauri/` | Source complete — **not compiled here** (point 16) |
-| CI workflow | `.github/workflows/ci.yml` | Written — **not executed here** (point 16) |
+| Tauri 2 desktop shell | `src-tauri/` | Compiled on Ubuntu **and** Windows by CI (installer bundling not run — point 16) |
+| CI workflow | `.github/workflows/ci.yml` | Executed on GitHub — **run #2: 4/4 jobs green** (point 16) |
 | Docs set | `docs/` + root docs | Complete (see point 16) |
 | Legal/license files | `LICENSE`, `COPYRIGHT.md`, `LICENSE_POLICY.md`, `THIRDPARTY_NOTICES.md`, `DEPENDENCIES_LICENSES.md` | Complete (draft status declared) |
 | Resolver directory | `data/resolvers/` + `docs/resolvers/VERIFICATION.md` | 4 verified, 1 unverified |
@@ -235,12 +237,18 @@ a live server. No simulated charts, no placeholder rows.
 | Live smoke | health/status/resolve/tools/query/logs/profiles/permissions endpoints + CLI subcommands + license E2E (point 15) |
 | License ledger | `scripts/gen_dep_licenses.py`: **264 crates, 0 unknown, 1 copyleft** (`option-ext` MPL-2.0, file-level, analyzed & disclosed; `r-efi` multi-license → permissive option taken) |
 
-**CI:** `.github/workflows/ci.yml` with 3 jobs — workspace build+test
-(+ advisory clippy), frontend build + Playwright against the real server,
-and desktop shell compilation on **ubuntu-latest + windows-latest**.
-*Declared:* CI could not be executed here (no GitHub runner); clippy is
-marked `continue-on-error` because the clippy component is unavailable in
-this sandbox — it is advisory, not a green-gate claim.
+**CI (executed):** `.github/workflows/ci.yml` ran on GitHub —
+[run #2: success, 4/4 jobs green](https://github.com/EmamShahrooz-JB/JB-DNS/actions/runs/50744195350):
+1. **Rust workspace tests** — build + `cargo test --workspace` ✓ (advisory
+   clippy step also passed on the runner, where the component exists).
+2. **Frontend + Playwright E2E** — `tsc`, Vite build, and all 10 Playwright
+   tests against the real server ✓ (first run failed only because the
+   desktop job lacked `npm ci` — fixed in `9072900`).
+3. **Desktop shell (ubuntu-latest)** — WebKitGTK deps + `cargo build` of
+   `src-tauri` ✓.
+4. **Desktop shell (windows-latest)** — `cargo build` of `src-tauri` ✓.
+   *Not run in CI:* installer bundling (`tauri build` — needs signing
+   secrets/notarization, declared out of scope for CI).
 
 **Docs:** user-guide, developer-guide, api-reference, config-reference,
 preflight, architecture, roadmap, resolver VERIFICATION, README, SECURITY,
@@ -258,21 +266,25 @@ git history verified free of tokens/keys, system changes snapshot-first.
 
 **Environment-limited / not run here (explicitly declared):**
 
-1. **Tauri build & desktop installer** — WebKitGTK/GTK3 absent, no sudo;
-   shell source is complete and CI compiles it on both OSes.
+1. **Tauri installers** — the shell *compiles* on Ubuntu and Windows (CI
+   run #2), but installers (`tauri build` bundles) were not produced:
+   signing/notarization secrets are unavailable; declared for a release
+   pipeline.
 2. **Windows system-DNS apply/rollback & registry APIs** — compile-checked
-   only; execution requires a Windows host (CI job covers compilation).
+   (CI windows job ✓); execution requires a Windows host — not run.
 3. **NetworkManager / systemd-resolved managers** — compiled for Linux,
-   not executable in this container (no those binaries).
-4. **GitHub Actions runs** — workflow written, never executed from here.
-5. **clippy** — component unavailable in sandbox; CI step is advisory.
-6. **Live AI chat** — provider keys dead (preflight declaration); honest
+   not executable in this container (binaries absent).
+4. **clippy in the sandbox** — component unavailable locally; the advisory
+   CI step ran and passed on the runner.
+5. **Live AI chat** — provider keys dead (preflight declaration); honest
    disabled state ships instead.
-7. **DoQ / DNSCrypt / DoH3** — not implemented; validator rejects any claim
+6. **DoQ / DNSCrypt / DoH3** — not implemented; validator rejects any claim
    (point 3).
-8. Mullvad endpoints — unreachable from this network, kept `unverified`.
+7. Mullvad endpoints — unreachable from this network, kept `unverified`.
 
 **Bottom line:** every feature that the sandbox can execute has been
-executed and is covered by real tests (143 Rust + 10 E2E, 0 failures); every
-feature it cannot execute is either delegated to CI or declared above —
-nothing is simulated, nothing is faked, nothing is silently missing.
+executed and is covered by real tests (143 Rust + 10 E2E, 0 failures), and
+the full CI pipeline — including both desktop targets — has since run green
+on GitHub (run #2, 4/4). What remains unexecuted (installers, Windows
+runtime paths, live AI, DoQ/DNSCrypt/DoH3) is declared above — nothing is
+simulated, nothing is faked, nothing is silently missing.
